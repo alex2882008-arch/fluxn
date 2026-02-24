@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluxn</title>
+    <link rel="stylesheet" href="../dist/vplayer.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'SF Pro Display', 'Helvetica Neue', -apple-system, sans-serif;
+        background: #f4f4f4;
+        color: #111;
+      }
+      .demo-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 16px;
+        display: grid;
+        gap: 24px;
+      }
+      .demo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .theme-toggle {
+        border: none;
+        background: #111;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .code-snippet {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrapper">
+      <div class="demo-header">
+        <h1>Fluxn VPlayer Demo</h1>
+        <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
+      </div>
+
+      <div id="player"></div>
+
+      <div class="code-snippet">
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/USERNAME/vplayer@1.0.0/dist/vplayer.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/USERNAME/vplayer@1.0.0/dist/vplayer.min.js"&gt;&lt;/script&gt;
+
+&lt;div id="player"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+const player = new VPlayer('#player', {
+  src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+  poster: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg',
+  episodes: [
+    { id: 1, title: 'Episode 1', src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', thumbnail: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg', duration: '45:00' },
+  ],
+});
+&lt;/script&gt;
+      </div>
+    </div>
+
+    <script src="../dist/vplayer.min.js"></script>
+    <script>
+      const player = new VPlayer('#player', {
+        src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+        poster: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg',
+        episodes: [
+          { id: 1, title: 'Episode 1', src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', thumbnail: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg', duration: '45:00' },
+          { id: 2, title: 'Episode 2', src: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', thumbnail: 'https://peach.blender.org/wp-content/uploads/title_anouncement.jpg', duration: '42:30' },
+        ],
+        currentEpisode: 1,
+        audioTracks: [
+          { id: 'en', label: 'English', language: 'en' },
+          { id: 'bn', label: 'Bengali', language: 'bn' },
+        ],
+        subtitles: [
+          { language: 'en', label: 'English', src: 'https://raw.githubusercontent.com/andreyvit/subtitle-tools/master/test/testdata/srt/utf-8.srt' },
+        ],
+        downloadable: true,
+      });
+
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+      });
+    </script>
+  </body>
+</html>

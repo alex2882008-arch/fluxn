@@ -1,0 +1,32 @@
+{
+  "name": "vplayer-js",
+  "version": "1.0.0",
+  "description": "A production-grade embeddable HTML5 video player",
+  "main": "dist/vplayer.js",
+  "module": "dist/vplayer.esm.js",
+  "browser": "dist/vplayer.min.js",
+  "files": [
+    "dist/",
+    "src/"
+  ],
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "demo": "npx serve demo"
+  },
+  "keywords": [
+    "video",
+    "player",
+    "hls",
+    "streaming",
+    "embeddable"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.7",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "rollup": "^4.12.0",
+    "rollup-plugin-css-only": "^4.3.0"
+  }
+}
